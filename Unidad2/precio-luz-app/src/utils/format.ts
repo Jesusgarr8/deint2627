@@ -7,12 +7,12 @@ export function formatHour(time: number) {
 }
 
 export function priceColor(price: number) {
-    let color: String;
+    
     if (price < 0.10) {
-        color = 'cheap';
+        return 'cheap';
     }else if(price <  0.18){
-        color = 'medium';
+        return 'medium';
     }else{
-        color = 'expensive'
+        return 'expensive'
     }
 }

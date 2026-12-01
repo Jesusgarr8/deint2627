@@ -12,7 +12,7 @@ interface IPropsNowCard {
 export default function NowCard({ now, cheapest, average }: IPropsNowCard) {
     return (
         <View style={styles.card}>
-            <Text style={styles.currentText}>Ahora  - {formatHour(now.hour)}</Text>
+            <Text style={styles.currentText}>AHORA  - {formatHour(now.hour)}</Text>
 
             <View style={styles.flexPrice}>
                 <Text style={styles.price}>{formatPrice(now.price)}</Text>
@@ -21,12 +21,12 @@ export default function NowCard({ now, cheapest, average }: IPropsNowCard) {
 
             <View style={styles.cajas}>
                 <View style={styles.caja}>
-                    <Text>Más barata</Text>
-                    <Text>{formatHour(cheapest.hour)} - {formatPrice(cheapest.price)}</Text>
+                    <Text style={styles.textTarjeta}>Más barata</Text>
+                    <Text style={styles.currentText}>{formatHour(cheapest.hour)} - {formatPrice(cheapest.price)}</Text>
                 </View>
                 <View style={styles.caja}>
-                    <Text>Media del día</Text>
-                    <Text>{formatPrice(average)}</Text>
+                    <Text style={styles.textTarjeta}>Media del día</Text>
+                    <Text style={styles.currentText}>{formatPrice(average)}</Text>
                 </View>
             </View>
 
@@ -40,10 +40,13 @@ export default function NowCard({ now, cheapest, average }: IPropsNowCard) {
 const styles = StyleSheet.create({
     card: {
         backgroundColor: Colors.dark,
+        padding: Spacing.md,
+        margin: Spacing.md,
+        borderRadius: Radius.md
     },
     currentText: {
         color: Colors.white,
-        fontSize: FontSize.sm
+        fontSize: FontSize.sm,
     },
     price: {
         color: Colors.white,
@@ -57,10 +60,15 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.muted,
         borderRadius: Radius.sm,
+        padding: Spacing.xs
 
     },
     cajas: {
         flexDirection: "row",
         gap: Spacing.md
+    },
+    textTarjeta: {
+        color: Colors.chip
     }
+
 })
