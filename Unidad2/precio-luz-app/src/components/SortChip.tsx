@@ -1,42 +1,49 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import { Colors, FontSize } from '@/constants/theme'
+import { Colors, FontSize, Radius } from '@/constants/theme';
+import { IHourPrice } from '@/data/prices';
+import { Color } from 'expo-router';
+import React from 'react';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
-
-interface IPropsSortChip{
-    label: string,
-    active: boolean,
-    onPress: () => void,
+interface SortChipProps {
+  label: string;
+  active: boolean;
+  onPress: () => void;
 }
-export default function SortChip({label, active, onPress}: IPropsSortChip) {
-    return (
-        <View>
-             <Pressable
-            onPress={onPress}
-            style={[styles.button, active && styles.buttonActive]}>
-           
-            <Text style={[styles.label, { color: active ? Colors.chip : Colors.muted }]}>{label}</Text>
-        </Pressable>
-        </View>
-    )
+
+export default function SortChip({ label, active, onPress }: SortChipProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={[styles.chip, active ? styles.chipActive : styles.chipInactive]}
+    >
+      <Text style={[styles.text, active ? styles.textActive : styles.textInactive]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
 }
 
 const styles = StyleSheet.create({
-       button: {
-        flex: 1,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-        paddingVertical: 10,
-        borderRadius: 20,
-        backgroundColor: Colors.chip,
-    },
-    buttonActive: {
-        backgroundColor: Colors.muted
-    },
-    label: {
-        fontSize: FontSize.md,
-        fontWeight: '600',
-    },
-})
+  chip: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+  },
+  chipActive: {
+    backgroundColor: Colors.dark,
+  },
+  chipInactive: {
+    backgroundColor: Colors.chip,
+  },
+  text: {
+    fontSize: FontSize.sm,
+    fontWeight: '600',
+  },
+  textActive: {
+    color: Colors.white
+  },
+  textInactive: {
+    color: Colors.muted
+  },
+});
