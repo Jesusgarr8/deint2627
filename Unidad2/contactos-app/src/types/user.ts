@@ -12,7 +12,7 @@ export interface IUser{
     username: string,
     email: string,
     phone: string,
-    addres: IAddress,
-    comopany: ICompany 
+    address: IAddress,
+    company: ICompany 
 }
 

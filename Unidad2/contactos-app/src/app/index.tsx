@@ -1,7 +1,7 @@
 import { getUsers } from "@/api/user";
 import ContactCard from "@/components/ContactCard";
 import InfoRow from "@/components/InfoRow";
-import { Colors, Spacing } from "@/constants/theme";
+import { Colors, FontSize, Spacing } from "@/constants/theme";
 import { IUser } from "@/types/user";
 import { useEffect, useState } from "react";
 import { Text, View, StyleSheet, FlatList, ActivityIndicator } from "react-native";
@@ -30,7 +30,7 @@ export default function Index() {
     return (
       <View >
         <ActivityIndicator size="large" />
-        <Text>Cargando precios...</Text>
+        <Text style={styles.loading}>Cargando precios...</Text>
       </View>
     );
   }
@@ -38,24 +38,24 @@ export default function Index() {
   if (error) {
     return (
       <View>
-        <Text>{error}</Text>
+        <Text style={styles.error}>{error}</Text>
       </View>
     );
   }
   return (
     <View style={styles.container}>
-      <View>
-      <Text>Contactos</Text>
-      <Text>{loading === false && error === ""   &&  users.length}</Text>
+      <View style={styles.header}>
+      <Text style={styles.title}>Contactos</Text>
+      <Text>{loading === false && error === ""   &&  users.length} contactos</Text>
       </View>
-      <FlatList data={users}
-        renderItem={({ item }) => (
 
-          // <InfoRow icon="mail-outline" text={item.email} />
+      <FlatList data={users}
+        renderItem={({ item }) => ( 
           <ContactCard user={item} />
         )}
         keyExtractor={(item) => item.id}
-        ItemSeparatorComponent={() => <View style={{ height: Spacing.md }} />}>
+        ItemSeparatorComponent={() => <View style={{ height: Spacing.md }} />}
+        contentContainerStyle={{ paddingBottom: Spacing.xl }}>
       </FlatList>
     </View >
   );
@@ -64,9 +64,28 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
     justifyContent: "center",
     backgroundColor: Colors.background,
     padding: Spacing.md
   },
+  title:{
+    fontSize: FontSize.title,
+    fontWeight: "bold",
+    color: Colors.text,
+  },
+  count:{
+    fontSize: FontSize.sm,
+    color: Colors.muted,
+  },
+  header:{
+    alignItems: "flex-start",
+    justifyContent: "flex-start",
+    margin: Spacing.md,
+  },
+  error:{
+    color: Colors.error,
+  },
+  loading:{
+    color: Colors.primary,
+  }
 });
