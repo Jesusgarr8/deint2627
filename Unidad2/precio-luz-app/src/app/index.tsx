@@ -5,51 +5,17 @@ import { FontSize } from "@/constants/theme";
 import NowCard from "@/components/NowCard";
 import HourRow from "@/components/HourRow";
 import SortChip from "@/components/SortChip";
-import { useEffect, useMemo, useState } from "react";
-import { getPrices } from "@/api/prices";
+import {useState } from "react";
 import { IHourPrice, prices as initialPrices } from "@/data/prices";
-import * as Haptics from 'expo-haptics';
+import React from "react";
 
 export default function Index() {
   type SortOption = 'hour' | 'price';
   const [sortBy, setSortBy] = useState<SortOption>('hour');
   const [prices] = useState<IHourPrice[]>(initialPrices);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState("");
 
-  // useEffect(() => {
-  //   const loadPrices = async () => {
-  //     try {
-  //       const data = await getPrices();
-  //       setPrices(data);
-  //     } catch (err) {
-  //       setError("No se han podido cargar los precios de hoy. Revisa tu conexión.");
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
 
-  //   loadPrices();
-  // }, []);
-
-  // if (loading) {
-  //   return (
-  //     <View style={styles.center}>
-  //       <ActivityIndicator size="large" />
-  //       <Text>Cargando precios...</Text>
-  //     </View>
-  //   );
-  // }
-
-  // if (error) {
-  //   return (
-  //     <View style={styles.center}>
-  //       <Text>{error}</Text>
-  //     </View>
-  //   );
-  // }
   const currentHour = new Date().getHours();
- // const now = prices.find((item) => item.hour === currentHour) ?? prices[0];
 
 
   const cheapestPrice = prices.reduce((minimo, precio) => {

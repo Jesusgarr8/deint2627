@@ -1,6 +1,5 @@
 import { getUsers } from "@/api/user";
 import ContactCard from "@/components/ContactCard";
-import InfoRow from "@/components/InfoRow";
 import { Colors, FontSize, Spacing } from "@/constants/theme";
 import { IUser } from "@/types/user";
 import { useEffect, useState } from "react";
