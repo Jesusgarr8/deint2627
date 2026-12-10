@@ -44,6 +44,6 @@ const styles = StyleSheet.create({
     color: Colors.white
   },
   textInactive: {
-    color: Colors.muted
+    color: Colors.dark
   },
 });

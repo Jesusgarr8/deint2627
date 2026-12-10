@@ -8,9 +8,9 @@ export function formatHour(time: number) {
 
 export function priceColor(price: number) {
     
-    if (price < 0.10) {
+    if (price < 0.12) {
         return 'cheap';
-    }else if(price <  0.18){
+    }else if(price <  0.20){
         return 'medium';
     }else{
         return 'expensive'

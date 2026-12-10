@@ -8,8 +8,10 @@ interface IPropsNowCard {
     now: IHourPrice,
     cheapest: IHourPrice,
     average: number,
+    expensive: IHourPrice
 }
-export default function NowCard({ now, cheapest, average }: IPropsNowCard) {
+export default function NowCard({ now, cheapest, average, expensive }: IPropsNowCard) {
+    const diferencia =  average < now.price;
     return (
         <View style={styles.card}>
             <Text style={styles.currentText}>AHORA  - {formatHour(now.hour)}</Text>
@@ -18,17 +20,24 @@ export default function NowCard({ now, cheapest, average }: IPropsNowCard) {
                 <Text style={styles.price}>{formatPrice(now.price)}</Text>
                 <Text style={{ color: Colors.white }}> €/kWh</Text>
             </View>
+            <Text style={[styles.textoDiferencia, diferencia ? {color : Colors.expensive} : {color : Colors.cheap}]}>{formatPrice(now.price - average)} €{diferencia ? '  por encima de la media' : ' por debajo de la media'}</Text>
 
             <View style={styles.cajas}>
                 <View style={styles.caja}>
                     <Text style={styles.textTarjeta}>Más barata</Text>
                     <Text style={styles.currentText}>{formatHour(cheapest.hour)} - {formatPrice(cheapest.price)}</Text>
                 </View>
+
                 <View style={styles.caja}>
-                    <Text style={styles.textTarjeta}>Media del día</Text>
-                    <Text style={styles.currentText}>{formatPrice(average)}</Text>
+                    <Text style={styles.textTarjeta}>Más cara</Text>
+                    <Text style={styles.currentText}>{formatHour(expensive.hour)} - {formatPrice(expensive.price)}</Text>
                 </View>
             </View>
+            <View style={styles.cajaSolitaria}>
+                <Text style={styles.textTarjeta}>Media del día</Text>
+                <Text style={styles.currentText}>{formatPrice(average)}</Text>
+            </View>
+
 
             <View>
 
@@ -65,10 +74,20 @@ const styles = StyleSheet.create({
     },
     cajas: {
         flexDirection: "row",
-        gap: Spacing.md
+        gap: Spacing.sm
     },
     textTarjeta: {
         color: Colors.chip
+    },
+    cajaSolitaria: {
+        backgroundColor: Colors.muted,
+        borderRadius: Radius.sm,
+        padding: Spacing.xs,
+        marginTop: Spacing.sm
+    },
+    textoDiferencia:{
+        fontWeight: "bold",
+        margin: Spacing.xs
     }
 
 })
